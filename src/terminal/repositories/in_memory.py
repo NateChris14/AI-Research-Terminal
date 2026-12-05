@@ -2,7 +2,7 @@ from terminal.domain.filing import Filing
 
 
 class InMemoryFilingRepository:
-    def __init__(self):
+    def __init__(self) -> None:
         self._items: dict[tuple[str, str], Filing] = {}
 
     def get(self, provider: str, provider_filing_id: str) -> Filing | None:
