@@ -3,15 +3,18 @@ from typing import Protocol
 
 from terminal.domain.filing import Filing
 
+
 class FilingRepository(Protocol):
     def get(self, provider: str, provider_filing_id: str) -> Filing | None: ...
 
     def add(self, filing: Filing) -> None: ...
 
+
 @dataclass(frozen=True)
 class SaveResult:
     created: bool
     filing: Filing
+
 
 class SaveFiling:
     def __init__(self, repo: FilingRepository) -> None:

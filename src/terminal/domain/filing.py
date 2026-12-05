@@ -1,8 +1,10 @@
 from dataclasses import dataclass
 from datetime import datetime
 
+
 class InvalidFilingError(ValueError):
     """Raised when a filing violates a domain role."""
+
 
 @dataclass(frozen=True)
 class Filing:
@@ -18,4 +20,3 @@ class Filing:
     def __post_init__(self) -> None:
         if not self.company_symbol.strip():
             raise InvalidFilingError("company_symbol is required")
-    

@@ -1,5 +1,6 @@
 from terminal.domain.filing import Filing
 
+
 class InMemoryFilingRepository:
     def __init__(self):
         self._items: dict[tuple[str, str], Filing] = {}
@@ -12,5 +13,3 @@ class InMemoryFilingRepository:
 
     def count(self) -> int:
         return len(self._items)
-
-    
