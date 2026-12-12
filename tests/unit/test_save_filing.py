@@ -5,17 +5,7 @@ import pytest
 from terminal.domain.filing import Filing, InvalidFilingError
 from terminal.repositories.in_memory import InMemoryFilingRepository
 from terminal.services.save_filing import SaveFiling
-
-
-def make_filing(company_symbol: str = "TCS", provider_filing_id: str = "F1") -> Filing:
-    return Filing(
-        provider="bse",
-        provider_filing_id=provider_filing_id,
-        company_symbol=company_symbol,
-        category="results",
-        title="Quaterly results",
-        filed_at=datetime(2026, 10, 15, tzinfo=UTC),
-    )
+from tests.unit.factories import make_filing
 
 
 def test_saved_filing_can_be_fetched() -> None:
