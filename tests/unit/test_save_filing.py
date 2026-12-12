@@ -1,8 +1,7 @@
-from datetime import UTC, datetime
 
 import pytest
 
-from terminal.domain.filing import Filing, InvalidFilingError
+from terminal.domain.filing import InvalidFilingError
 from terminal.repositories.in_memory import InMemoryFilingRepository
 from terminal.services.save_filing import SaveFiling
 from tests.unit.factories import make_filing
