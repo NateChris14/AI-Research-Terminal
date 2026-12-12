@@ -1,4 +1,3 @@
-
 import pytest
 
 from terminal.domain.filing import InvalidFilingError
