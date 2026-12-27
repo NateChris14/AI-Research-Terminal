@@ -16,7 +16,7 @@ SINCE = datetime(2026, 1, 1, tzinfo=UTC)
 
 def build(
     provider: InMemoryFilingProvider,
-) -> tuple[InMemoryFilingRepository, IngestCompanyFilings]:
+) -> tuple[IngestCompanyFilings, InMemoryFilingRepository]:
 
     repo = InMemoryFilingRepository()
     return IngestCompanyFilings(provider, SaveFiling(repo)), repo
