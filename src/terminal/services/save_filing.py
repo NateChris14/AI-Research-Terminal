@@ -1,13 +1,7 @@
 from dataclasses import dataclass
-from typing import Protocol
 
 from terminal.domain.filing import Filing
-
-
-class FilingRepository(Protocol):
-    def get(self, provider: str, provider_filing_id: str) -> Filing | None: ...
-
-    def add(self, filing: Filing) -> None: ...
+from terminal.services.ports import FilingRepository
 
 
 @dataclass(frozen=True)
