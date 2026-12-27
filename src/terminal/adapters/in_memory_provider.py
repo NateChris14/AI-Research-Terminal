@@ -6,10 +6,10 @@ from terminal.domain.filing import Filing
 
 class InMemoryFilingProvider:
     def __init__(
-            self,
-            filings_by_symbol: dict[str, list[Filing]],
-            error: Exception| None = None,
-        ) -> None:
+        self,
+        filings_by_symbol: dict[str, list[Filing]],
+        error: Exception | None = None,
+    ) -> None:
 
         self._filings_by_symbol = filings_by_symbol
         self._error = error

@@ -13,12 +13,14 @@ from tests.unit.factories import make_filing
 COMPANY = Company(market="IN", symbol="TCS", name="Tata Consultancy Services")
 SINCE = datetime(2026, 1, 1, tzinfo=UTC)
 
+
 def build(
-        provider: InMemoryFilingProvider,
+    provider: InMemoryFilingProvider,
 ) -> tuple[InMemoryFilingRepository, IngestCompanyFilings]:
 
     repo = InMemoryFilingRepository()
     return IngestCompanyFilings(provider, SaveFiling(repo)), repo
+
 
 def test_new_filings_are_saved_and_counted() -> None:
 
@@ -34,11 +36,11 @@ def test_new_filings_are_saved_and_counted() -> None:
     assert summary.skipped == 0
     assert repo.count() == 2
 
+
 def test_running_twice_is_idempotent() -> None:
 
     provider = InMemoryFilingProvider(
         {"TCS": [make_filing(provider_filing_id="F1"), make_filing(provider_filing_id="F2")]}
-
     )
 
     service, repo = build(provider)
@@ -49,6 +51,7 @@ def test_running_twice_is_idempotent() -> None:
     assert second.created == 0
     assert second.skipped == 2
     assert repo.count() == 2
+
 
 def test_provider_failure_propagates_and_saves_nothing() -> None:
 

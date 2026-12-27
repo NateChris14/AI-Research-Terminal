@@ -11,6 +11,7 @@ class IngestSummary:
     created: int
     skipped: int
 
+
 class IngestCompanyFilings:
     def __init__(self, provider: FilingProvider, save_filing: SaveFiling) -> None:
         self._provider = provider

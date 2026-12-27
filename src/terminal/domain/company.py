@@ -4,6 +4,7 @@ from dataclasses import dataclass
 class InvalidCompanyError(ValueError):
     """Raised when a company violates a domain rule."""
 
+
 @dataclass(frozen=True)
 class Company:
     market: str
@@ -15,4 +16,3 @@ class Company:
             raise InvalidCompanyError("market is required")
         if not self.symbol.strip():
             raise InvalidCompanyError("symbol is required")
-
