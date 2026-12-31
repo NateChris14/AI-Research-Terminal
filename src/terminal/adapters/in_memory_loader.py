@@ -1,11 +1,13 @@
 from terminal.domain.filing import Filing
 from terminal.services.ports import DocumentLoadError
 
+
 class InMemoryDocumentLoader:
-    def __init__(self,
-                 pages_by_key: dict[tuple[str, str], lsit[str]],
-                 error: Exception | None = None,
-                ) -> None:
+    def __init__(
+        self,
+        pages_by_key: dict[tuple[str, str], list[str]],
+        error: Exception | None = None,
+    ) -> None:
 
         self._pages_by_key = pages_by_key
         self._error = error

@@ -4,9 +4,7 @@ from terminal.services.ports import ChunkRepository, DocumentLoader
 
 
 class ProcessFiling:
-    def __init__(
-        self, loader: DocumentLoader, chunks: ChunkRepository, max_chars: int
-    ) -> None:
+    def __init__(self, loader: DocumentLoader, chunks: ChunkRepository, max_chars: int) -> None:
         self._loader = loader
         self._chunks = chunks
         self._max_chars = max_chars
